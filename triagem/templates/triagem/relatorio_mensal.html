@@ -1,0 +1,16 @@
+{% extends 'triagem/base.html' %}
+{% block title %}Relatório Mensal — Solidariedade Verde{% endblock %}
+{% block header_action %}
+  <a href="{% url 'menu_inicial' %}" class="btn btn-sm btn-outline-light d-inline-flex align-items-center" style="min-height: 44px;">
+    Voltar
+  </a>
+{% endblock %}
+
+{% block content %}
+<h2 class="h4 fw-bold mb-3">Relatório Mensal — Ciclo {{ resumo.ciclo_mes|stringformat:"02d" }}/{{ resumo.ciclo_ano }}</h2>
+<div class="card p-3 shadow-sm border-0 mb-3">
+  <p class="mb-1">Famílias atendidas no ciclo: <strong>{{ resumo.total_familias_atendidas }}</strong></p>
+  <p class="mb-1">Famílias ativas cadastradas: <strong>{{ resumo.total_familias_cadastradas }}</strong></p>
+  <p class="mb-0">Itens com vencimento crítico (&le; 7 dias): <strong>{{ resumo.itens_criticos_count }}</strong></p>
+</div>
+{% endblock %}

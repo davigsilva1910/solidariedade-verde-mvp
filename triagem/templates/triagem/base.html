@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>{% block title %}Solidariedade Verde{% endblock %}</title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+  <style>
+    :root {
+      --sv-verde-escuro: #14532d;
+      --sv-verde-acao: #15803d;
+      --sv-fundo: #f8fafc;
+    }
+    body {
+      background-color: var(--sv-fundo);
+      color: #0f172a;
+      font-size: 1rem;
+    }
+    .sv-header {
+      background-color: var(--sv-verde-escuro);
+      color: #ffffff;
+    }
+    .btn-sv-primary {
+      background-color: var(--sv-verde-escuro);
+      border-color: var(--sv-verde-escuro);
+      color: #ffffff;
+      min-height: 48px;
+      font-weight: 600;
+    }
+    .btn-sv-primary:hover, .btn-sv-primary:focus {
+      background-color: #0f3f22;
+      color: #ffffff;
+    }
+    .btn-sv-confirm {
+      background-color: var(--sv-verde-acao);
+      border-color: var(--sv-verde-acao);
+      color: #ffffff;
+      min-height: 52px;
+      font-weight: 700;
+    }
+    .btn-sv-outline {
+      border: 2px solid var(--sv-verde-escuro);
+      color: var(--sv-verde-escuro);
+      background-color: #ffffff;
+      min-height: 48px;
+      font-weight: 600;
+    }
+    .form-control-lg-sv {
+      min-height: 48px;
+      font-size: 1.125rem;
+      border: 2px solid #94a3b8;
+    }
+    :focus-visible {
+      outline: 3px solid #f59e0b !important;
+      outline-offset: 2px;
+    }
+  </style>
+</head>
+<body>
+  <header class="sv-header py-3 px-3 mb-3 shadow-sm">
+    <div class="container" style="max-width: 540px;">
+      <div class="d-flex justify-content-between align-items-center">
+        <div>
+          <h1 class="h5 mb-0 fw-bold">Solidariedade Verde</h1>
+          {% if user.is_authenticated %}
+            <small class="d-block text-white-50">
+              Operador: {{ user.get_full_name|default:user.username }}
+            </small>
+          {% endif %}
+        </div>
+        <div>
+          {% block header_action %}
+            {% if user.is_authenticated %}
+              <form method="post" action="{% url 'logout' %}" class="d-inline">
+                {% csrf_token %}
+                <button type="submit" class="btn btn-sm btn-outline-light" style="min-height: 44px; min-width: 64px;">
+                  Sair
+                </button>
+              </form>
+            {% endif %}
+          {% endblock %}
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <main class="container pb-5" style="max-width: 540px;">
+    {% block content %}{% endblock %}
+  </main>
+</body>
+</html>

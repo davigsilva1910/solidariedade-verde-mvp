@@ -1,0 +1,23 @@
+{% extends 'triagem/base.html' %}
+{% block title %}Menu Inicial — Solidariedade Verde{% endblock %}
+{% block content %}
+<div class="alert alert-light border border-success text-success-emphasis fw-semibold mb-3" role="status">
+  Sistema ativo — Ciclo {{ ciclo_label }}
+</div>
+
+<div class="card shadow-sm border-0 p-3 d-grid gap-3">
+  <a href="{% url 'triagem_entrega' %}" class="btn btn-sv-primary d-flex align-items-center justify-content-center">
+    Triagem e Entrega por CPF
+  </a>
+
+  <a href="{% url 'estoque_fefo' %}" class="btn btn-sv-outline d-flex align-items-center justify-content-center">
+    Estoque de Alimentos (FEFO)
+  </a>
+
+  {% if eh_coordenacao %}
+    <a href="{% url 'relatorio_mensal' %}" class="btn btn-sv-outline d-flex align-items-center justify-content-center">
+      Relatório Mensal (PDF)
+    </a>
+  {% endif %}
+</div>
+{% endblock %}

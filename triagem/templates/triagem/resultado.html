@@ -1,0 +1,40 @@
+{% extends 'triagem/base.html' %}
+{% block title %}Resultado do Atendimento — Solidariedade Verde{% endblock %}
+{% block header_action %}
+  <a href="{% url 'menu_inicial' %}" class="btn btn-sm btn-outline-light d-inline-flex align-items-center" style="min-height: 44px;">
+    Menu Inicial
+  </a>
+{% endblock %}
+
+{% block content %}
+<h2 class="h4 fw-bold mb-3">Resultado do Atendimento</h2>
+
+<div class="alert alert-success bg-success text-white fw-bold fs-5 py-3 shadow-sm" role="status">
+  Entrega registrada com sucesso!
+</div>
+
+<div class="card shadow-sm border-0 p-3 mb-3">
+  <h3 class="h5 fw-bold mb-2">Detalhes do Registro</h3>
+  <p class="mb-1">Beneficiária: <strong>{{ entrega.beneficiario.nome_responsavel }}</strong></p>
+  <p class="mb-1">CPF: {{ entrega.beneficiario.cpf_formatado }}</p>
+  <p class="mb-2">Data/Hora: {{ entrega.data_hora_entrega|date:"d/m/Y \à\s H:i" }}h</p>
+  <p class="text-success fw-semibold mb-1">Baixa de estoque realizada (Regra FEFO)</p>
+  <p class="mb-0">Itens consumidos: {{ entrega.resumo_itens_baixados }}</p>
+</div>
+
+<div class="card shadow-sm border-0 p-3 mb-4">
+  <h3 class="h5 fw-bold mb-2">Resumo do Estoque Atualizado</h3>
+  <ol class="mb-0 ps-3">
+    {% for lote in lotes_fefo %}
+      <li class="mb-1">
+        <strong>{{ lote.nome_item }}</strong> — Saldo atual: {{ lote.quantidade_disponivel }} {{ lote.unidade_medida }}
+        (Lote {{ lote.data_validade|date:"d/m/Y" }})
+      </li>
+    {% endfor %}
+  </ol>
+</div>
+
+<a href="{% url 'triagem_entrega' %}" class="btn btn-sv-primary w-100 d-flex align-items-center justify-content-center">
+  Nova Consulta na Fila (Próximo CPF)
+</a>
+{% endblock %}

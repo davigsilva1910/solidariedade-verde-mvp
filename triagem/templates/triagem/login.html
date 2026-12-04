@@ -1,0 +1,27 @@
+{% extends 'triagem/base.html' %}
+{% block title %}Acesso — Solidariedade Verde{% endblock %}
+{% block content %}
+<div class="card shadow-sm border-0 p-4">
+  <h2 class="h4 fw-bold mb-3">Acesso ao Sistema</h2>
+  <div class="alert alert-info py-2 small" role="status">
+    Aviso: Em caso de inatividade prolongada do servidor gratuito, o primeiro acesso pode levar alguns segundos.
+  </div>
+  {% if form.errors %}
+    <div class="alert alert-danger" role="alert">
+      Usuário ou senha inválidos. Verifique seus dados e tente novamente.
+    </div>
+  {% endif %}
+  <form method="post">
+    {% csrf_token %}
+    <div class="mb-3">
+      <label for="id_username" class="form-label fw-semibold">Usuário do operador</label>
+      <input type="text" name="username" id="id_username" class="form-control form-control-lg-sv" required autofocus>
+    </div>
+    <div class="mb-4">
+      <label for="id_password" class="form-label fw-semibold">Senha</label>
+      <input type="password" name="password" id="id_password" class="form-control form-control-lg-sv" required>
+    </div>
+    <button type="submit" class="btn btn-sv-primary w-100">Entrar</button>
+  </form>
+</div>
+{% endblock %}

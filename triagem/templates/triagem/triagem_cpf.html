@@ -1,0 +1,88 @@
+{% extends 'triagem/base.html' %}
+{% block title %}Triagem por CPF — Solidariedade Verde{% endblock %}
+{% block header_action %}
+  <a href="{% url 'menu_inicial' %}" class="btn btn-sm btn-outline-light d-inline-flex align-items-center" style="min-height: 44px;">
+    Voltar
+  </a>
+{% endblock %}
+
+{% block content %}
+<h2 class="h4 fw-bold mb-3">Triagem e Entrega por CPF</h2>
+
+{% if erro_mensagem %}
+  <div class="alert alert-warning border-warning fw-semibold" role="alert">
+    Atenção: {{ erro_mensagem }}
+  </div>
+{% endif %}
+
+{% if bloqueio_mensagem %}
+  <div class="alert alert-danger border-danger fw-bold" role="alert">
+    Bloqueio: {{ bloqueio_mensagem }}
+  </div>
+{% endif %}
+
+<form method="post" class="mb-4">
+  {% csrf_token %}
+  <input type="hidden" name="acao" value="consultar">
+  <div class="mb-3">
+    <label for="id_cpf" class="form-label fw-semibold">CPF do Responsável Familiar</label>
+    <input
+      type="text"
+      id="id_cpf"
+      name="cpf"
+      inputmode="numeric"
+      maxlength="14"
+      value="{{ cpf_digitado }}"
+      placeholder="000.000.000-00"
+      class="form-control form-control-lg-sv"
+      required
+    >
+  </div>
+  <button type="submit" class="btn btn-sv-primary w-100">Consultar CPF</button>
+</form>
+
+{% if diagnostico and diagnostico.elegivel %}
+  <div class="card border-success border-2 shadow-sm p-3 mb-4">
+    <span class="text-muted small fw-semibold">Resultado da Consulta</span>
+    <h3 class="h5 fw-bold mt-1 mb-1">{{ diagnostico.beneficiario.nome_responsavel }}</h3>
+    <p class="mb-3">
+      Família: {{ diagnostico.beneficiario.membros_familia }} membros |
+      <strong>Status: ATIVO — Elegível em {{ diagnostico.ciclo_mes|stringformat:"02d" }}/{{ diagnostico.ciclo_ano }}</strong>
+    </p>
+    <form method="post">
+      {% csrf_token %}
+      <input type="hidden" name="acao" value="confirmar">
+      <input type="hidden" name="cpf" value="{{ diagnostico.beneficiario.cpf }}">
+      <button type="submit" class="btn btn-sv-confirm w-100">
+        Confirmar Entrega de Cesta Básica
+      </button>
+    </form>
+  </div>
+{% endif %}
+
+<section class="card shadow-sm border-0 p-3">
+  <h3 class="h5 fw-bold mb-3">Estoque de Alimentos (Ordem FEFO)</h3>
+  <div class="d-grid gap-2">
+    {% for lote in lotes_fefo %}
+      <div class="border rounded p-2 bg-white">
+        <div class="fw-semibold">{{ lote.nome_item }} — Saldo: {{ lote.quantidade_disponivel }} {{ lote.unidade_medida }}</div>
+        {% if lote.nivel_alerta == 'CRITICO' %}
+          <span class="badge text-bg-danger mt-1">
+            Prioridade Máxima: Vence em {{ lote.data_validade|date:"d/m/Y" }} ({{ lote.dias_para_vencer }} dias)
+          </span>
+        {% elif lote.nivel_alerta == 'ATENCAO' %}
+          <span class="badge text-bg-warning text-dark mt-1">
+            Atenção: Vence em {{ lote.data_validade|date:"d/m/Y" }} ({{ lote.dias_para_vencer }} dias)
+          </span>
+        {% else %}
+          <span class="badge text-bg-secondary mt-1">
+            Validade: {{ lote.data_validade|date:"d/m/Y" }} ({{ lote.dias_para_vencer }} dias)
+          </span>
+        {% endif %}
+      </div>
+    {% empty %}
+      <p class="text-muted mb-0">Nenhum lote disponível no estoque.</p>
+    {% endfor %}
+  </div>
+</section>
+{% endblock %}

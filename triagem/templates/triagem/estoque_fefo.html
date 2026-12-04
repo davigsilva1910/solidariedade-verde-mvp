@@ -1,0 +1,24 @@
+{% extends 'triagem/base.html' %}
+{% block title %}Estoque FEFO — Solidariedade Verde{% endblock %}
+{% block header_action %}
+  <a href="{% url 'menu_inicial' %}" class="btn btn-sm btn-outline-light d-inline-flex align-items-center" style="min-height: 44px;">
+    Voltar
+  </a>
+{% endblock %}
+
+{% block content %}
+<h2 class="h4 fw-bold mb-3">Estoque de Alimentos (Ordem FEFO)</h2>
+<div class="d-grid gap-2">
+  {% for lote in lotes_fefo %}
+    <div class="card p-3 shadow-sm border-0">
+      <div class="fw-bold">{{ lote.nome_item }}</div>
+      <div>Saldo: {{ lote.quantidade_disponivel }} {{ lote.unidade_medida }}</div>
+      <div class="mt-1">
+        <span class="badge {% if lote.nivel_alerta == 'CRITICO' %}text-bg-danger{% elif lote.nivel_alerta == 'ATENCAO' %}text-bg-warning text-dark{% else %}text-bg-secondary{% endif %}">
+          Validade: {{ lote.data_validade|date:"d/m/Y" }} ({{ lote.dias_para_vencer }} dias)
+        </span>
+      </div>
+    </div>
+  {% endfor %}
+</div>
+{% endblock %}
