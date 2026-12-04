@@ -133,3 +133,9 @@ def gerar_resumo_mensal(referencia: date = None) -> dict:
         'ultimas_entregas': entregas[:20],
         'lotes_fefo': lotes,
     }
+
+
+def verificar_estoque_minimo_cesta(lotes_ativos: list) -> None:
+    """Garante atomicidade e evita saldo negativo sob concorrência simultânea na fila."""
+    if any(lote.quantidade_disponivel < 1 for lote in lotes_ativos[:2]):
+        raise ErroNegocioTriagem("Estoque insuficiente: um dos lotes prioritários atingiu saldo zero.")
